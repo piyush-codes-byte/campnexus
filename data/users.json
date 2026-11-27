@@ -1,0 +1,17 @@
+[
+    {
+        "username": "admin",
+        "password": "scrypt:32768:8:1$sUggY5SdK5CJNRQ1$ae0c9407b5a487558a8983a390a8b922c029501c25e224b791ec2bfad857f742ad9da3fbcd729778bb15d8d630130391417601aa5aabe9bff2bcdd7da2ede173",
+        "role": "admin"
+    },
+    {
+        "username": "akshay",
+        "password": "scrypt:32768:8:1$KpneMtdXdH4An9p5$4286489497244f0c25c9d4232944b586094f34fc352269ccc11d355f48e0d8c78831f653d0d3ed25a8075751ff5c0b1bf13092f263351ee94d9e3e46e52adca5",
+        "role": "student"
+    },
+    {
+        "username": "NANAA",
+        "password": "scrypt:32768:8:1$Rx8HSIDJ0ZbQSwDL$4f9f842a40b65c76d21f308b1071fe7275569a3e83f12f5433970926e37b60a25aaaddece684ba04206a50167413d0dde3c17bcd502c5a12f898b18404632677",
+        "role": "student"
+    }
+]

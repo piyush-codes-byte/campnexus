@@ -1,0 +1,481 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CampNexus | College Portal</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+          rel="stylesheet">
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<header>
+    <a href="/" class="logo">✦ CampNexus</a>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/?page=academics">Academics</a>
+        <a href="/?page=announcements">Announcements</a>
+        <a href="/?page=resources">Resources</a>
+        <a href="/?page=library">Library</a>
+        <a href="/?page=forums">Forums</a>
+    </nav>
+
+    <div class="account">
+        {% if user %}
+            <span class="username">{{ user }}</span>
+            {% if role == "admin" %}
+                <span class="admin-tag">Admin</span>
+            {% endif %}
+            <a class="logout" href="/logout">Log out</a>
+        {% else %}
+            <a href="/login">Login</a>
+            <a href="/register" class="register-link">Join us ↗</a>
+        {% endif %}
+    </div>
+</header>
+
+
+<main>
+
+<!-- HOME PAGE -->
+{% if page == "home" %}
+
+<section class="hero">
+    <div class="hero-content">
+        <span class="eyebrow">YOUR CAMPUS. ONE PLATFORM.</span>
+
+        <h1>Everything your<br>college life needs.</h1>
+
+        <p>
+            A connected space for academics, learning resources,
+            college updates and student communities.
+        </p>
+
+        <a href="/?page=academics" class="primary-btn">
+            Explore CampNexus →
+        </a>
+    </div>
+
+    <div class="hero-art">
+        <div class="art-circle">
+            <span>✦</span>
+        </div>
+        <div class="art-note">
+            <span>✧</span>
+            Learn. Connect. Grow.
+        </div>
+    </div>
+</section>
+
+<section class="welcome">
+    <div>
+        <span class="eyebrow">CAMPUS AT A GLANCE</span>
+        <h2>Explore your campus</h2>
+        <p>Everything organised in one place.</p>
+    </div>
+</section>
+
+<div class="module-grid">
+
+    <a href="/?page=academics" class="module-card">
+        <span class="card-icon">✎</span>
+        <span class="card-number">01 / LEARNING</span>
+        <h3>Academics</h3>
+        <p>Explore subjects, syllabus and study materials.</p>
+        <span class="card-link">Explore section ↗</span>
+    </a>
+
+    <a href="/?page=announcements" class="module-card">
+        <span class="card-icon">◉</span>
+        <span class="card-number">02 / UPDATES</span>
+        <h3>Announcements</h3>
+        <p>Stay updated with college notices and events.</p>
+        <span class="card-link">Explore section ↗</span>
+    </a>
+
+    <a href="/?page=resources" class="module-card">
+        <span class="card-icon">▤</span>
+        <span class="card-number">03 / MATERIALS</span>
+        <h3>Resources</h3>
+        <p>Find useful notes, PDFs and learning materials.</p>
+        <span class="card-link">Explore section ↗</span>
+    </a>
+
+    <a href="/?page=library" class="module-card">
+        <span class="card-icon">▥</span>
+        <span class="card-number">04 / KNOWLEDGE</span>
+        <h3>Library</h3>
+        <p>Discover books and library information.</p>
+        <span class="card-link">Explore section ↗</span>
+    </a>
+
+    <a href="/?page=forums" class="module-card">
+        <span class="card-icon">◎</span>
+        <span class="card-number">05 / COMMUNITY</span>
+        <h3>Student Forums</h3>
+        <p>Ask questions, discuss ideas and connect.</p>
+        <span class="card-link">Explore section ↗</span>
+    </a>
+
+</div>
+
+
+<!-- LOGIN -->
+{% elif page == "login" %}
+
+<div class="form-page">
+    <div class="form-heading">
+        <span class="eyebrow">WELCOME BACK</span>
+        <h1>Login to CampNexus</h1>
+        <p>Continue your campus journey.</p>
+    </div>
+
+    <form method="POST" action="/login" class="main-form">
+
+        <label>Username</label>
+        <input name="username" placeholder="Enter your username" required>
+
+        <label>Password</label>
+        <input name="password" type="password"
+               placeholder="Enter your password" required>
+
+        <button type="submit" class="primary-btn">Login →</button>
+
+        <p class="form-bottom">
+            Don't have an account?
+            <a href="/register">Register here</a>
+        </p>
+    </form>
+</div>
+
+
+<!-- REGISTER -->
+{% elif page == "register" %}
+
+<div class="form-page">
+    <div class="form-heading">
+        <span class="eyebrow">JOIN OUR COMMUNITY</span>
+        <h1>Create your account</h1>
+        <p>Become a part of CampNexus.</p>
+    </div>
+
+    <form method="POST" action="/register" class="main-form">
+
+        <label>Username</label>
+        <input name="username" placeholder="Choose a username" required>
+
+        <label>Password</label>
+        <input name="password" type="password"
+               placeholder="Minimum 8 characters"
+               minlength="8" required>
+
+        <button type="submit" class="primary-btn">Create Account →</button>
+
+        <p class="form-bottom">
+            Already registered?
+            <a href="/login">Login here</a>
+        </p>
+    </form>
+</div>
+
+
+<!-- ACADEMICS -->
+{% elif page == "academics" %}
+
+<div class="page-heading">
+    <span class="eyebrow">LEARNING & EDUCATION</span>
+    <h1>Academics</h1>
+    <p>Your subjects, syllabus and academic materials.</p>
+</div>
+
+{% if role == "admin" %}
+<form action="/add/academics" method="POST" class="admin-form">
+
+    <h3>＋ Add New Subject</h3>
+
+    <input name="title" placeholder="Subject name" required>
+    <input name="code" placeholder="Subject code">
+    <input name="semester" placeholder="Semester">
+    <textarea name="description" placeholder="Subject description"></textarea>
+
+    <button type="submit" class="primary-btn">Add Subject</button>
+</form>
+{% endif %}
+
+<form method="GET" action="/" class="search-form">
+    <input type="hidden" name="page" value="academics">
+    <input name="search" placeholder="Search subjects...">
+    <button type="submit">Search ↗</button>
+</form>
+
+<div class="content-grid">
+    {% for item in data %}
+    <div class="content-card">
+        <span class="eyebrow">SUBJECT</span>
+        <h2>{{ item.title }}</h2>
+        <p>{{ item.subject_code }} · {{ item.semester }}</p>
+        <p>{{ item.description }}</p>
+
+        <a href="/subject/{{ item.id }}" class="card-link">
+            Open Subject →
+        </a>
+
+        {% if role == "admin" %}
+            <a href="/delete/academics/{{ item.id }}" class="delete-link">
+                Delete
+            </a>
+        {% endif %}
+    </div>
+    {% else %}
+        <p class="empty-message">No subjects available yet.</p>
+    {% endfor %}
+</div>
+
+
+<!-- INDIVIDUAL SUBJECT -->
+{% elif page == "subject" %}
+
+<div class="page-heading">
+    <a href="/?page=academics" class="back-link">← Back to Academics</a>
+    <span class="eyebrow">SUBJECT DETAILS</span>
+    <h1>{{ subject.title }}</h1>
+    <p>{{ subject.subject_code }} · {{ subject.semester }}</p>
+    <p>{{ subject.description }}</p>
+</div>
+
+{% if role == "admin" %}
+<form action="/upload/{{ subject.id }}"
+      method="POST" enctype="multipart/form-data"
+      class="admin-form">
+
+    <h3>＋ Upload Study Material</h3>
+
+    <input name="title" placeholder="Resource title">
+
+    <input type="file" name="document"
+           accept=".pdf" required>
+
+    <button type="submit" class="primary-btn">Upload PDF</button>
+</form>
+{% endif %}
+
+<div class="section-heading">
+    <h2>Study Materials</h2>
+    <span>{{ data|length }} files</span>
+</div>
+
+<div class="content-grid">
+    {% for item in data %}
+    <div class="content-card resource-card">
+        <span class="file-icon">PDF</span>
+        <h3>{{ item.title }}</h3>
+        <p>Uploaded by {{ item.author }}</p>
+
+        <a href="{{ url_for('static', filename='uploads/' + item.filename) }}"
+           download class="card-link">Download PDF ↓</a>
+
+        {% if role == "admin" %}
+            <a href="/delete/resources/{{ item.id }}" class="delete-link">
+                Delete
+            </a>
+        {% endif %}
+    </div>
+    {% else %}
+        <p class="empty-message">No study materials uploaded yet.</p>
+    {% endfor %}
+</div>
+
+
+<!-- ANNOUNCEMENTS -->
+{% elif page == "announcements" %}
+
+<div class="page-heading">
+    <span class="eyebrow">CAMPUS INFORMATION</span>
+    <h1>Announcements</h1>
+    <p>What's happening around your campus.</p>
+</div>
+
+{% if role == "admin" %}
+<form action="/add/announcements" method="POST" class="admin-form">
+    <h3>＋ Publish Announcement</h3>
+    <input name="title" placeholder="Notice title" required>
+    <textarea name="description" placeholder="Write your announcement"></textarea>
+    <button class="primary-btn">Publish Notice</button>
+</form>
+{% endif %}
+
+<div class="content-grid">
+    {% for item in data %}
+    <div class="content-card">
+        <span class="eyebrow">CAMPUS NOTICE</span>
+        <h2>{{ item.title }}</h2>
+        <p>{{ item.description }}</p>
+        <small>Posted by {{ item.author }}</small>
+
+        {% if role == "admin" %}
+            <a href="/delete/announcements/{{ item.id }}" class="delete-link">
+                Delete
+            </a>
+        {% endif %}
+    </div>
+    {% else %}
+        <p class="empty-message">No announcements available.</p>
+    {% endfor %}
+</div>
+
+
+<!-- LIBRARY -->
+{% elif page == "library" %}
+
+<div class="page-heading">
+    <span class="eyebrow">KNOWLEDGE CENTRE</span>
+    <h1>Library</h1>
+    <p>Discover books and expand your knowledge.</p>
+</div>
+
+{% if role == "admin" %}
+<form action="/add/library" method="POST" class="admin-form">
+    <h3>＋ Add New Book</h3>
+    <input name="title" placeholder="Book title" required>
+    <input name="author" placeholder="Author name">
+    <input name="copies" type="number" min="0" placeholder="Number of copies">
+    <textarea name="description" placeholder="Book description"></textarea>
+    <button class="primary-btn">Add Book</button>
+</form>
+{% endif %}
+
+<form method="GET" action="/" class="search-form">
+    <input type="hidden" name="page" value="library">
+    <input name="search" placeholder="Search books or authors...">
+    <button type="submit">Search ↗</button>
+</form>
+
+<div class="content-grid">
+    {% for item in data %}
+    <div class="content-card">
+        <span class="eyebrow">LIBRARY BOOK</span>
+        <h2>{{ item.title }}</h2>
+        <p>Author: {{ item.author_name }}</p>
+        <p>Available copies: {{ item.copies }}</p>
+        <p>{{ item.description }}</p>
+
+        {% if role == "admin" %}
+            <a href="/delete/library/{{ item.id }}" class="delete-link">
+                Delete
+            </a>
+        {% endif %}
+    </div>
+    {% else %}
+        <p class="empty-message">No books available yet.</p>
+    {% endfor %}
+</div>
+
+
+<!-- FORUMS -->
+{% elif page == "forums" %}
+
+<div class="page-heading">
+    <span class="eyebrow">STUDENT COMMUNITY</span>
+    <h1>Student Forums</h1>
+    <p>Share knowledge. Ask questions. Help each other.</p>
+</div>
+
+{% if user %}
+<form action="/add/forums" method="POST" class="admin-form">
+    <h3>＋ Start a Discussion</h3>
+    <input name="title" placeholder="Discussion title" required>
+    <textarea name="description" placeholder="Write your question or idea"></textarea>
+    <button class="primary-btn">Publish Discussion</button>
+</form>
+{% else %}
+<p class="empty-message"><a href="/login">Login</a> to start a discussion.</p>
+{% endif %}
+
+<div class="content-grid">
+    {% for item in data %}
+    <div class="content-card">
+        <span class="eyebrow">STUDENT DISCUSSION</span>
+        <h2>{{ item.title }}</h2>
+        <p>{{ item.description }}</p>
+        <small>Posted by {{ item.author }}</small>
+
+        {% if role == "admin" %}
+            <a href="/delete/forums/{{ item.id }}" class="delete-link">
+                Delete
+            </a>
+        {% endif %}
+    </div>
+    {% else %}
+        <p class="empty-message">No discussions yet. Start one!</p>
+    {% endfor %}
+</div>
+
+
+<!-- GENERAL RESOURCES -->
+{% elif page == "resources" %}
+
+<div class="page-heading">
+    <span class="eyebrow">LEARNING MATERIALS</span>
+    <h1>Study Resources</h1>
+    <p>Everything you need to learn and prepare.</p>
+</div>
+
+{% if role == "admin" %}
+<form action="/add/resources" method="POST"
+      enctype="multipart/form-data" class="admin-form">
+
+    <h3>＋ Upload Resource</h3>
+    <input name="title" placeholder="Resource title" required>
+    <input type="file" name="document" accept=".pdf" required>
+    <textarea name="description" placeholder="Resource description"></textarea>
+    <button class="primary-btn">Upload Resource</button>
+</form>
+{% endif %}
+
+<div class="content-grid">
+    {% for item in data %}
+    <div class="content-card resource-card">
+        <span class="file-icon">PDF</span>
+        <h2>{{ item.title }}</h2>
+        <p>{{ item.description }}</p>
+        <a href="{{ url_for('static', filename='uploads/' + item.filename) }}"
+           download class="card-link">Download PDF ↓</a>
+
+        {% if role == "admin" %}
+            <a href="/delete/resources/{{ item.id }}" class="delete-link">
+                Delete
+            </a>
+        {% endif %}
+    </div>
+    {% else %}
+        <p class="empty-message">No resources uploaded yet.</p>
+    {% endfor %}
+</div>
+
+{% endif %}
+
+</main>
+
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-content">
+        <h2>✦ CampNexus</h2>
+        <p>Your College. Your Community. Your Future.</p>
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2026 CampNexus | College Integrated Portal</p>
+        <p>Made for a smarter campus.</p>
+    </div>
+</footer>
+
+</body>
+</html>
